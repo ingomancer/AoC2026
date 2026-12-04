@@ -1,5 +1,3 @@
-use rayon::iter::{ParallelBridge, ParallelIterator};
-
 pub fn run(input: String) -> (String, String) {
     let lines = input.lines();
     let mut p1 = 0;
@@ -10,39 +8,19 @@ pub fn run(input: String) -> (String, String) {
         }
 
         'outer: for len in 1..=line.len() {
-            for sub in line
-                .as_bytes()
-                .windows(len)
-                .filter_map(|b| std::str::from_utf8(b).ok())
-            {
-                if instruction_produces_target(sub, line) {
-                    p1 += len;
+            if instruction_produces_target(&line[..len], line) {
+                p1 += len;
 
-                    break 'outer;
-                }
+                break 'outer;
             }
         }
     }
     let mut p2 = p2line.len();
     for len in 1..=p2 {
-        let res = p2line
-            .as_bytes()
-            .windows(len)
-            .par_bridge()
-            .filter_map(|b| std::str::from_utf8(b).ok())
-            .map(|sub| {
-                if instruction_produces_target(sub, &p2line) {
-                    len
-                } else {
-                    p2line.len()
-                }
-            })
-            .min()
-            .unwrap();
-        if res < p2 {
-            p2 = res;
+        if instruction_produces_target(&p2line[..len], &p2line) {
+            p2 = len;
             break;
-        }
+        };
     }
 
     (format!("{p1}"), format!("{p2}"))

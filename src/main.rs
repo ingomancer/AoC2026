@@ -36,9 +36,9 @@ fn run_day(day: i32, print: bool) -> Result<(), Box<dyn Error>> {
 
     let day_func = match day {
         1 => day1::run,
-2 => day2::run,
-3 => day3::run,
-4 => day4::run,
+        2 => day2::run,
+        3 => day3::run,
+        4 => day4::run,
         _ => unknown_day,
     };
     let now = Instant::now();
